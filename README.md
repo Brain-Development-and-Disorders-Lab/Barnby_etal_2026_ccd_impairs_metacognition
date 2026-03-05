@@ -47,7 +47,7 @@ This study utilized three distinct experimental setups to test metacognition acr
 
 Clone this repository:
    ```bash
-   git clone [https://github.com/josephmbarnby/Barnby_etal_2025_metacognition_in_ccd.git](https://github.com/josephmbarnby/Barnby_etal_2025_metacognition_in_ccd.git)
+   git clone [https://github.com/Brain-Development-and-Disorders-Lab/Barnby_etal_2026_ccd_impairs_metacognition.git](https://github.com/Brain-Development-and-Disorders-Lab/Barnby_etal_2026_ccd_impairs_metacognition.git)
   ```
 
 ### Citation
