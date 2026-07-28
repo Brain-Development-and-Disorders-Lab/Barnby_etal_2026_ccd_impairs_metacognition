@@ -114,7 +114,10 @@ HMetaGroupPrep <- function(x, groupName) {
   nR_S1raw1 <- HMetaPrep(x %>% filter(group == groupName), '1', 1, T)
   nR_S1raw2 <- HMetaPrep(x %>% filter(group == groupName), '1', 2, F)
   nR_S1raw  <- rbind(nR_S1raw1, nR_S1raw2) %>% arrange(ID)
-  nR_S1raw$groupID <-  nR_S1raw %>% group_indices(ID, .groups = T)
+  nR_S1raw <- nR_S1raw %>% 
+    group_by(ID) %>% 
+    mutate(groupID = cur_group_id()) %>% 
+    ungroup()
 
   nR_S1  <- matrix(NA, nrow = 12, ncol = length(unique(nR_S1raw$groupID)))
   for (i in 1:length(unique(nR_S1raw$groupID))){
@@ -131,7 +134,10 @@ HMetaGroupPrep <- function(x, groupName) {
   nR_S2raw1 <- HMetaPrep(x %>% filter(group == groupName), '2', 1, T)
   nR_S2raw2 <- HMetaPrep(x %>% filter(group == groupName), '2', 2, F)
   nR_S2raw <- rbind(nR_S2raw1, nR_S2raw2) %>% arrange(ID)
-  nR_S2raw$groupID <-  nR_S2raw  %>% group_indices(ID, .groups = T)
+  nR_S2raw <- nR_S2raw %>% 
+    group_by(ID) %>% 
+    mutate(groupID = cur_group_id()) %>% 
+    ungroup()
 
   nR_S2  <- matrix(NA, nrow = 12, ncol = length(unique(nR_S2raw$groupID)))
   for (i in 1:length(unique(nR_S2raw$groupID))){
@@ -183,7 +189,10 @@ HMetaGroupPrep_vr <- function(x, groupName) {
     nR_S1raw1 <- HMetaPrep_vr(x %>% filter(Group == groupName), 1, 1, T)
     nR_S1raw2 <- HMetaPrep_vr(x %>% filter(Group == groupName), 1, 0, F)
     nR_S1raw  <- rbind(nR_S1raw1, nR_S1raw2) %>% arrange(PID)
-    nR_S1raw$groupID <-  nR_S1raw %>% group_indices(PID, .groups = T)
+    nR_S1raw <- nR_S1raw %>% 
+      group_by(PID) %>% 
+      mutate(groupID = cur_group_id()) %>% 
+      ungroup()
     nR_S1raw  <- nR_S1raw %>% group_by(PID) %>% filter(!n()<4)
 
     nR_S1  <- matrix(NA, nrow = 4, ncol = length(unique(nR_S1raw$groupID)))
@@ -202,7 +211,10 @@ HMetaGroupPrep_vr <- function(x, groupName) {
     nR_S2raw1 <- HMetaPrep_vr(x %>% filter(Group == groupName), 0, 1, T)
     nR_S2raw2 <- HMetaPrep_vr(x %>% filter(Group == groupName), 0, 0, F)
     nR_S2raw <- rbind(nR_S2raw1, nR_S2raw2) %>% arrange(PID)
-    nR_S2raw$groupID <-  nR_S2raw  %>% group_indices(PID, .groups = T)
+    nR_S2raw <- nR_S2raw %>% 
+      group_by(PID) %>% 
+      mutate(groupID = cur_group_id()) %>% 
+      ungroup()
     nR_S2raw  <- nR_S2raw %>% group_by(PID) %>% filter(!n()<4)
 
     nR_S2  <- matrix(NA, nrow = 4, ncol = length(unique(nR_S2raw$groupID)))
