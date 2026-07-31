@@ -220,7 +220,7 @@ CCDcheck1 <- ggplot(
 kruskal.test(RT ~ group, data = rbind(Experiment_1_CCDcheck, Experiment_1_NTcheck))
 kruskal.test(RT ~ group, data = rbind(Experiment_2_CCDcheck, Experiment_2_NTcheck))
 kruskal.test(RT ~ group, data = rbind(Experiment_2_CCDcheck, Experiment_1_CCDcheck))
-kruskal.test(RT ~ group, data = rbind(Experiment_1_NTcheck,  Experiment_1_NTcheck))
+kruskal.test(RT ~ group, data = rbind(Experiment_1_NTcheck,  Experiment_2_NTcheck))
 
 # --- 5b. Per-participant accuracy and confidence by coherence level --------
 # Compute individual means across the two coherence conditions
@@ -459,6 +459,7 @@ ONL_NT_metaDat        <- HMetaGroupPrep(checkBothRDK, 'NT (Online)')
 LAB_NT_metaDat        <- HMetaGroupPrep(checkBothRDK, 'NT (MRI)')
 
 # VR: three presentation types × with/without sensitivity exclusions
+exc_ids <- c('4003', '4004', '4007', '4008')
 VR_CCD_metaDat        <- HMetaGroupPrep_vr(data_vr %>% filter(BinocularTrial   == 1), 'CCD')
 VR_CCD_metaDat_L      <- HMetaGroupPrep_vr(data_vr %>% filter(LateralizedTrial == 1), 'CCD')
 VR_CCD_metaDat_M      <- HMetaGroupPrep_vr(data_vr %>% filter(MonocularTrial   == 1), 'CCD')
@@ -476,8 +477,7 @@ VR_NT_metaDat_M       <- HMetaGroupPrep_vr(data_vr %>% filter(MonocularTrial   =
 do_mratio <- 0
 if(do_mratio == 1){
 
-  setwd('HMeta-d-master/R/')
-  source('Function_metad_group.R')
+  source('HMeta-d-master/R/Function_metad_group.R')
 
   outputOnline_NT  <- metad_group(nR_S1 = list(ONL_NT_metaDat[[1]]),  nR_S2 = list(ONL_NT_metaDat[[2]]));
   outputLab_NT     <- metad_group(nR_S1 = list(LAB_NT_metaDat[[1]]),  nR_S2 = list(LAB_NT_metaDat[[2]]));
@@ -512,8 +512,6 @@ if(do_mratio == 1){
   saveRDS(outputVR_NT,     'HMetaDFit/Mratio/VR_NT.rdata')
   saveRDS(outputVR_NT_L,   'HMetaDFit/Mratio/VR_NT_L.rdata')
   saveRDS(outputVR_NT_M,   'HMetaDFit/Mratio/VR_NT_M.rdata')
-
-  setwd('~')
 
 }
 
@@ -609,8 +607,7 @@ p1; p1b; p1c; p1d
 do_meta_d_d <- 0
 if (do_meta_d_d == 1) {
 
-  setwd('HMeta-d-master/R/')
-  source('Function_metad_group.R')
+  source('HMeta-d-master/R/Function_metad_group.R')
 
   ccd_onl <- make_results(ONL_CCD_metaDat,   'CCD', 'ONL')
   ccd_lab <- make_results(LAB_CCD_metaDat,   'CCD', 'LAB')
@@ -627,7 +624,6 @@ if (do_meta_d_d == 1) {
   meta_d_df <- rbind(ccd_onl, ccd_lab, ccd_b, ccd_l, ccd_m,
                       nt_onl,  nt_lab,  nt_b,  nt_l,  nt_m)
 
-  setwd("~")
   saveRDS(meta_d_df,   'HMetaDFit/Meta_d_d/meta_d_df.rdata')
 
 }
@@ -691,8 +687,7 @@ m_ratio_plot <- ggplot(meta_d_df %>% filter(str_detect(name, "Mratio"), !str_det
 do_recovery <- 0
 if(do_recovery==1){
 
-  setwd('HMeta-d-master/R/')
-  source('Function_metad_group.R')
+  source('HMeta-d-master/R/Function_metad_group.R')
 
   fit_CCD_lab_rec <- run_recovery(LAB_CCD_metaDat, 'CCD', 'LAB')
   fit_NT_lab_rec  <- run_recovery(LAB_NT_metaDat,  'NT',  'LAB')
@@ -713,7 +708,6 @@ if(do_recovery==1){
                           type == 'BINO' ~ 'EXP3',
                           .default = type))
 
-  setwd("~")
   saveRDS(recovered_dfs,   'HMetaDFit/Recovery/recovered_dfs.rdata')
 
 }
@@ -902,10 +896,9 @@ data_for_permute_exp3_NT_M     <- data_vr %>% filter(MonocularTrial   == 1, Grou
 ## NOTE: outcomes are stochastic. Expect some deviation from published
 ## results if running again.
 do_perm <- 0
-if(do_perm==1)
+if(do_perm==1){
 
-  setwd('HMeta-d-master/R/')
-  source('Function_metad_group.R')
+  source('HMeta-d-master/R/Function_metad_group.R')
   nreps <- 500
 
   onl_CCDvsNTp      <- permute_metad_group(data_for_permute_exp1_CCD, data_for_permute_exp1_NT, cores = 5, nreps = nreps);
@@ -925,8 +918,6 @@ if(do_perm==1)
   saveRDS(vr_CCDvsNTp,  'HMetaDFit/Permutation/CCDvsNT_VR.rdata')
   saveRDS(vr_CCDvsNTp_L,'HMetaDFit/Permutation/CCDvsNT_VR_L.rdata')
   saveRDS(vr_CCDvsNTp_M,'HMetaDFit/Permutation/CCDvsNT_VR_M.rdata')
-
-  setwd('~')
 
 }
 
@@ -1345,8 +1336,6 @@ data_for_permute_exp1_CCD_exc  <- checkBothRDK_w_exc %>% filter(group=='CCD (Onl
 onl_CCDvsNTp_exc  <- permute_metad_group_mrat(data_for_permute_exp1_CCD_exc, data_for_permute_exp1_NT, cores = 10, nreps = nreps);
 
 #Experiment 3
-exc_ids <- c('4003', '4004', '4007', '4008')
-
 data_for_permute_exp3_CCD_exc  <- data_vr %>% filter(BinocularTrial   == 1, Group=='CCD', !PID %in% exc_ids)
 data_for_permute_exp3_CCD_L_exc<- data_vr %>% filter(LateralizedTrial == 1, Group=='CCD', !PID %in% exc_ids)
 data_for_permute_exp3_CCD_M_exc<- data_vr %>% filter(MonocularTrial   == 1, Group=='CCD', !PID %in% exc_ids)
